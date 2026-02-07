@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OLL Algorithm Tracker</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 24px;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+    p {
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+    .oll {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #020617;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .oll input {
+      transform: scale(1.2);
+    }
+    .name {
+      font-weight: 600;
+    }
+    .alg {
+      font-family: monospace;
+      font-size: 0.95rem;
+      color: #c7d2fe;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧩 OLL Algorithm Tracker</h1>
+  <p>Check off OLLs as you learn them. Progress is saved automatically.</p>
+
+  <div id="list"></div>
+
+  <script>
+    const olls = [
+      { n: "OLL 1 (Dot)", a: "R U2 R2 F R F' U2 R' F R F'" },
+      { n: "OLL 2 (Dot)", a: "F R U R' U' F' f R U R' U' f'" },
+      { n: "OLL 3 (Line)", a: "f R U R' U' f' U' F R U R' U' F'" },
+      { n: "OLL 4 (Line)", a: "f R U R' U' f' U F R U R' U' F'" },
+      { n: "OLL 5 (L)", a: "r' U2 R U R' U r" },
+      { n: "OLL 6 (L)", a: "r U2 R' U' R U' r'" },
+      { n: "OLL 7 (Cross)", a: "R U R' U R U2 R'" },
+      { n: "OLL 8 (Cross)", a: "R U2 R2 U' R2 U' R2 U2 R" },
+      { n: "OLL 9 (Knight)", a: "R U R' U' R' F R2 U R' U' F'" },
+      { n: "OLL 10 (Knight)", a: "R U R' U R' F R F' R U2 R'" },
+      { n: "OLL 11 (Lightning)", a: "r U R' U R U2 r'" },
+      { n: "OLL 12 (Lightning)", a: "r' U' R U' R' U2 r" },
+      { n: "OLL 13 (T)", a: "F U R U' R' F'" },
+      { n: "OLL 14 (Awkward)", a: "R U2 R' U' R U R' U' R U' R'" },
+      { n: "OLL 15 (Awkward)", a: "R' U' R U' R' U R U' R' U2 R" },
+      { n: "OLL 16 (C)", a: "r U r' R U R' U' r U' r'" },
+      { n: "OLL 17 (C)", a: "r' U' r R' U' R U r' U r" },
+      { n: "OLL 18 (Fish)", a: "R U R' U R U2 R'" },
+      { n: "OLL 19 (Fish)", a: "R' U' R U' R' U2 R" },
+      { n: "OLL 20 (Fish)", a: "R U2 R2 F R F' U2 R' F R F'" },
+      { n: "OLL 21 (H)", a: "R U2 R' U' R U R' U' R U' R'" },
+      { n: "OLL 22 (Pi)", a: "R U2 R2 U' R2 U' R2 U2 R" },
+      { n: "OLL 23 (Pi)", a: "R U R' U' R' F R F'" },
+      { n: "OLL 24 (Pi)", a: "R' U' R U' R' U R U R U' R'" },
+      { n: "OLL 25 (Bowtie)", a: "F R U R' U' F'" },
+      { n: "OLL 26 (Bowtie)", a: "R U2 R' U' R U' R'" },
+      { n: "OLL 27 (Sune)", a: "R U R' U R U2 R'" },
+      { n: "OLL 28 (Anti-Sune)", a: "R' U' R U' R' U2 R" },
+      { n: "OLL 29 (Headlights)", a: "R U R' U' R' F R F'" },
+      { n: "OLL 30 (Headlights)", a: "R U R' U' R' F R2 U R' U' F'" },
+      { n: "OLL 31 (T)", a: "R' U' F U R U' R' F' R" },
+      { n: "OLL 32 (T)", a: "F U R U' R' F'" },
+      { n: "OLL 33 (P)", a: "R U R' U' R' F R F'" },
+      { n: "OLL 34 (P)", a: "R U R2 U' R' F R U R U' F'" },
+      { n: "OLL 35 (W)", a: "R U2 R2 F R F' R U2 R'" },
+      { n: "OLL 36 (W)", a: "R' U' R U' R' U R U R U' R'" },
+      { n: "OLL 37 (W)", a: "F R U' R' U' R U R' F'" },
+      { n: "OLL 38 (Dot)", a: "R U R' U R U' R' U R U2 R'" },
+      { n: "OLL 39 (Dot)", a: "L F' L' U' L U F U' L'" },
+      { n: "OLL 40 (Dot)", a: "R' F R U R' U' F' U R" },
+      { n: "OLL 41 (Lightning)", a: "R U R' U R U2 R'" },
+      { n: "OLL 42 (Lightning)", a: "R' U' R U' R' U2 R" },
+      { n: "OLL 43 (C)", a: "R U R' U R U2 R'" },
+      { n: "OLL 44 (C)", a: "R' U' R U' R' U2 R" },
+      { n: "OLL 45 (Cross)", a: "F R U R' U' F'" },
+      { n: "OLL 46 (Cross)", a: "R' U' R' F R F' U R" },
+      { n: "OLL 47 (Cross)", a: "R U R' U R U2 R'" },
+      { n: "OLL 48 (Cross)", a: "R' U' R U' R' U2 R" },
+      { n: "OLL 49 (Square)", a: "r U r' U r U2 r'" },
+      { n: "OLL 50 (Square)", a: "r' U' r U' r' U2 r" },
+      { n: "OLL 51 (Square)", a: "F U R U' R' U R U' R' F'" },
+      { n: "OLL 52 (Square)", a: "R U R' U R U' B U' B' R'" },
+      { n: "OLL 53 (Z)", a: "R U R' U R U' R' U' R' F R F'" },
+      { n: "OLL 54 (Z)", a: "R U R' U' R U' R' U R' F R F'" },
+      { n: "OLL 55 (Knight)", a: "R' F R U R U' R2 F' R2 U' R'" },
+      { n: "OLL 56 (Knight)", a: "R U R' U' R' F R F' R U2 R'" },
+      { n: "OLL 57 (Solved)", a: "Already oriented 🎉" }
+    ];
+
+    const list = document.getElementById('list');
+
+    olls.forEach((o, i) => {
+      const div = document.createElement('div');
+      div.className = 'oll';
+
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = localStorage.getItem('oll-' + i) === '1';
+      cb.onchange = () => localStorage.setItem('oll-' + i, cb.checked ? '1' : '0');
+
+      const text = document.createElement('div');
+      text.innerHTML = `<div class="name">${o.n}</div><div class="alg">${o.a}</div>`;
+
+      div.appendChild(cb);
+      div.appendChild(text);
+      list.appendChild(div);
+    });
+  </script>
+</body>
+</html>
